@@ -9,6 +9,38 @@ const enforcementStats = [
 ];
 const enforcementCases: NewsItem[] = [
   {
+    id: 'e189',
+    source: 'Politico（欧委会表态）；Open Web Advocacy（2026-11-27公开回应）；LavX News 转述',
+    date: '2026-11-27',
+    heat: 7,
+    title: '欧委会确认"浏览器竞争是DMA优先事项"并证实正与苹果磋商iOS第三方引擎竞争：回应45,000-55,000家欧盟企业联署公开信，WebKit围墙花园或成DMA浏览器层级执法首案',
+    summary:
+      '2026年11月27日，Open Web Advocacy（OWA）公开欧委会对其11月23日公开信的回应：欧委会向Politico确认浏览器竞争是DMA优先事项之一，正进行磋商以确保竞争性浏览器能在iPhone与iPad上有效与Safari竞争，并把浏览器定位为"web的实际入口"与出版商触达读者的主要通道。联署方覆盖公民社会（EDRi、挪威消费者委员会、FSFE）、出版界（欧洲出版商理事会、News Media Europe）、浏览器与搜索（Mozilla、Vivaldi、Brave、Tor、Ecosia、Qwant、Kagi）与初创生态（Y Combinator、Shopify），OWA估算代表45,000-55,000家欧盟企业。核心指控：DMA生效逾两年半仍无第三方浏览器能将现有欧盟用户迁移至自家引擎，苹果以连续"无效合规"挫败DMA目标，OWA要求从对话升级为正式执法。程序现状：仅为政策表态与磋商，未立案未处罚；与MOW就iOS 27 WebKit域名级广告拦截的临时措施申请（站内e150）及苹果T-1080/23基本权利诉讼并行。',
+    overallImpact:
+      '欧委会首次把浏览器引擎竞争写入DMA优先级清单：iOS强制WebKit是围墙花园最底层的锁定，正式程序窗口已经打开；一旦立案将成为DMA首例浏览器层级执法，决定第三方引擎能否进入iOS，并连带影响PWA、Web应用分发与广告技术准入。',
+    industryImpact:
+      'Web应用分发与广告技术类出海产品应做多引擎适配与两套iOS投放预案；跟踪磋商结果是否出现"替代合规"碎片化；与苹果在日韩澳的多法域败诉/调查联动跟踪。',
+    tags: ['苹果', 'DMA', '浏览器引擎', 'WebKit', '欧委会'],
+    link: 'https://news.lavx.hu/article/commission-declares-browser-competition-a-digital-markets-act-priority',
+    isNew: true,
+  },
+  {
+    id: 'e188',
+    source: '卫报/Politico（2026-11-24）；London Journal 综合；TLT 律所监管分析（2026-11-27）；FCA 创新主管接受 Wired 采访',
+    date: '2026-11-24',
+    heat: 8,
+    title: 'Meta个人AI代理Muse英国上线即遭CMA/ICO/FCA三方监管回应：CMA促改消费者条款、ICO定自愿监测与报告计划、FCA披露Meta拒绝沙盒测试并发布代理金融授权边界指引',
+    summary:
+      '2026年11月24日，Meta面向英国18岁以上用户上线个人AI代理Muse（独立App内嵌WhatsApp，可代发邮件、预订旅行、代购物，接入M&S、Currys、Sainsbury\'s、easyJet等15家英国企业），成为大厂在英国落地的首个个人AI代理，三家监管机构同日回应：①CMA确认经数周磋商Meta已修改英国条款使其对消费者更公平（承诺合理技能与注意、承认输出可能出错与动作可能未完成），并称"如有关切将毫不犹豫采取行动"；②ICO首席执行官声明已在线上前进场，Meta同意接受自愿监测与报告计划，ICO可持续审查技术、用户体验与反馈，Meta仍负全责；③FCA披露Meta直至10月才通知上线计划并拒绝监管沙盒联合测试，同日发布指导意见列明四类可能须金融授权的代理行为（代客交易、转移资金、实质协助信贷、投资决策）。背景：DRCF 11-16致函部长声明现有法律完全适用于个人AI代理；英格兰银行11-26警告AI代理威胁金融稳定；欧盟DFA已对AI购物代理立规（站内2026-357）。Meta内部此前被曝Muse误发Signal提醒、输出随机银行余额等事例，公司归因于已修复bug与孤立事件。',
+    overallImpact:
+      '全球首个大厂个人AI代理上线即被"竞争+隐私+金融"三线同时公开表态，且不依赖新立法：确立"上线前磋商+上线后自愿监测"的英国事实准入机制，以及代理行为按功能性质拆分监管（CMA/FCA/ICO各管一段）的"一个产品、多张许可证"结构；FCA披露"拒绝沙盒"首次把AI代理的金融稳定性风险摆上台面。',
+    industryImpact:
+      '出海AI代理产品在英国上线应预留监管预沟通窗口；条款写明"合理技能与注意、输出可能出错、动作可能未完成"三要素；涉支付/转账/信贷/投资功能须提前做FCA授权边界自查；自愿监测计划将成为ICO对后续厂商的默认要价。',
+    tags: ['Meta', 'Muse', 'AI代理', '英国CMA', 'ICO', 'FCA'],
+    link: 'https://londonjournal.co.uk/2026/11/24/meta-muse-uk-launch-ai-agent',
+    isNew: true,
+  },
+  {
     id: 'e185',
     source: '路透社（2026-11-27）；Channel NewsAsia 转载',
     date: '2026-11-27',
@@ -2982,6 +3014,7 @@ const enforcementCases: NewsItem[] = [
 ]
 
 const regulatoryCalendar: RegulatoryEvent[] = [
+  { date: '2026-12-09', title: 'AI Office"嵌入式评估"提案与研讨会报名截止（2026-11-27启动征询，拟2027年1月线上研讨会；议题含评估者"准雇员级"访问范围、发布权与独立性保障，将形成GPAI系统性风险评估的共识文件）' },
   { date: '2026-12-17', title: '欧盟峰会（12-17/18）续谈2028-2034 MFF：科斯塔折中案（约1.78万亿欧元）在11-26/27特别峰会未获一致后推迟，数字服务税等五项新自有资源（已获广泛政治支持）与乌克兰450亿欧元融资、摊款修正机制捆绑为关键观察点' },
   { date: '2027-01-08', title: '韩国KFTC对苹果Apple Intelligence广告正式审查的书面申辩期届满（11-27启动、六周期限），此后进入评议与最终裁决（预估罚款2100万-4800万美元，涉诉营收约3.35万亿韩元）' },
   { date: '2026-12-01', title: 'Character.AI 破产资产拍卖日（特拉华州破产法院）：42 州总检察长请求阻止出售2100万账户聊天记录（含210万未成年人）并排除未成年人日志，法院裁决将决定“同意范围是否随资产转让”' },

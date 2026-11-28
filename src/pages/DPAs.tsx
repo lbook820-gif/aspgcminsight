@@ -5,6 +5,22 @@ import type { NewsItem } from '@/types';
 
 const dpaUpdates: NewsItem[] = [
   {
+    id: 'dpa-uk-016',
+    source: '英国信息专员办公室 ICO（官方博客，执行总监 William Malcolm，2026-11-24）；Freevacy/Privacy Prep 同日报道',
+    date: '2026-11-24',
+    heat: 5,
+    title: 'ICO就消费级智能体AI发布监管声明：隐私须设计即嵌入、"未考虑隐私风险就匆忙上市我们将采取行动"，Meta同意Muse自愿监测与报告计划，指引2027年春季发布',
+    summary:
+      '2026年11月24日，英国ICO执行总监 William Malcolm 发布博客，就面向消费者的智能体AI（agentic AI）明确监管期待：开发、部署或集成此类服务的组织须从设计之初嵌入 privacy by design and default，并持续证明遵守英国数据保护法（含识别与缓释对用户及公众的伤害风险）。声明指出智能体区别于聊天机器人的三类新型风险：数据访问权限的动态性、透明度缺口（用户未被告知代理特有的权限风险与所授权动作）、记忆功能（保存什么、保存多久成为新的告知与删除对象）。执法姿态：与DRCF伙伴机构共同接触在英上线企业并反馈不合期待之处，"对未考虑隐私风险、未构建有意义用户控制就匆忙上市的组织，我们将采取行动"；DRCF已致函部长要求企业上线前尽早接触监管。同日ICO首席执行官 Paul Arnold 就 Meta Muse 英国上线单独表态：Meta已承诺接受自愿监测与报告计划，ICO可持续审查技术、用户体验与反馈。配套：ICO共同发起全球隐私大会《保护隐私的智能体AI决议》（本周通过）、智能体AI证据征集已于上周截止并将形成2027年春季指引、与CMA联合发布消费者使用AI代理六项建议。',
+    overallImpact:
+      '英国把AI代理监管从"研究"推进到"点名执法姿态"：三类新型风险（动态权限、透明度、记忆）首次被官方列为合规审查维度，"自愿监测计划"成为可复制的监管工具（Meta为首个适用对象）。与欧盟DFA的AI购物代理条款、AI Office嵌入式评估征询形成三法域同步收紧——2027年春季指引将给出可对照的合规清单。',
+    industryImpact:
+      '出海AI代理产品面向英国市场：DPIA须覆盖"代理可未经询问做什么、能触达哪些数据（含第三方数据）"；权限授予与撤销须可审计；记忆功能须提供关闭、编辑与删除路径；上线前完成监管预沟通并留存记录；跟踪ICO 2027年春季指引与智能体AI法定业务守则。',
+    tags: ['ICO', '英国', '智能体AI', 'AI代理', 'Muse', '隐私设计', 'DRCF'],
+    link: 'https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/11/developers-creating-agentic-ai-services-for-consumers-reminded-to-meet-their-data-protection-responsibilities',
+    isNew: true,
+  },
+  {
     id: 'dpa-eu-064',
     source: 'EDPB National News（2026-11-25 公布）；希腊数据保护局（HDPA）2026-10-05 决定',
     date: '2026-11-25',
