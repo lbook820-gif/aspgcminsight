@@ -419,3 +419,46 @@
 - 提交 a676a0c 推送成功；Actions「Build and Deploy」success；线上 index-C5Nfvv7T.js 已确认含 394~397/e179/dpa-ie-018/Grok Bot/C-643/25
 - 排除：EDPB 11-19 挪威两笔与意大利三笔小额、ICO 11-16 GTA6 提示、CNIL 已收、presscorner 仅贸易议题、digital-strategy 已全量核对
 - 观察：「Server Fallback Update」工作流 11-22 仍为 failure，与本批无关，待单独排查
+
+# 2026-11-24 执行记录
+
+- 新增 2 条：2026-398（科斯塔 11-21 MFF 修订提案含 3% 欧盟层面数字服务税，路透/Internazionale）/ 2026-399（亚利桑那 AG 11-18 对 OpenAI 等启动刑事调查"银行疑遭失控AI代理渗透"，路透/The Star，2026-378 后续）+ e180（亚利桑那）
+- 配套：日历 +1 节点（11-26 特别峰会）；DPA/Laws/统计卡无改动（窗口内各官方源无新执法；数字税为谈判立场未立法）
+- validate-links 首跑报 politico/economictimes 两条既有链接"新增失效"（本地DNS过滤+前两个DoH端点被阻断）→ 将 dns.alidns.com 调至第一顺位后重跑 exit 0（352有效/49疑似/5基线内/新增0）
+- build 成功（2.07s，index-YUbRcLdh.js）；提交 77aed75 已推送；Actions success；线上 bundle index-Du9DaAzr.js 已确认含 2026-398/399
+- 水位更新：2026-399 / e180 / dpa-eu-063；HANDOVER §52 已记录
+- 待跟进：11-26/27 MFF+数字税峰会、11-26 KIDS Act 征询、12-02 AI Act 禁令、C-643/25 判决、AWS/Azure 守门人认定
+
+# 2026-11-27 执行记录
+
+- 覆盖窗口 11-24~11-27；本地与远程一致无双管道冲突；起始水位 2026-399/e180/dpa-eu-063
+- 新增 7 条新闻 2026-400~406：Temu CPC 八类承诺（欧委会 IP/26/2594，11-26）/ 澳洲 DDoC 法案通过（5%全球营业额罚则，11-25）/ 俄勒冈+弗吉尼亚诉 xAI Grok 生成 CSAM（11-23）/ 42 州介入 Character.AI 破产阻止聊天记录拍卖（11-26）/ CJEU Amazon Italia 邮政指令裁定（11-26）/ AI Act 科学专家组首次线下例会问询并入 OpenAI/Anthropic 调取（11-25）/ TikTok 回应德奥"欧洲化"（11-26）
+- 配套：e181（Temu）/e182（Grok）+ 日历 3 节点；dpa-eu-064（希腊罚 Teleperformance €10万）；Laws id2/3/16 刷新，id16 updateTime→11-26
+- **修复历史失效**：2026-009 的 mofcom 链接 404 → 换 artificialintelligenceact.eu 实施时间线页；校验退出码用日志文件捕获（不用管道 tail 的 $?）
+- validate-links exit 0（390 有效/20 疑似均既有/4 基线内/新增失效 0）；build 31.64s 成功
+- 提交 201f00a（数据）+ 019dc2f（HANDOVER §水位 2026-406/e182/dpa-eu-064）；Actions run 45989407336 与 45993345624 均 success；线上 bundle index-D3reMtmP.js 已确认含 Temu CPC、科学专家组等新内容
+- 观察：另一工作流「Server Fallback Update」run 45984209487（针对 77aed75）因链接校验失败而 failure，与本批无关，待单独排查
+- 待跟进：12-01 Character.AI 拍卖裁决、12-02 欧盟电信部长会议（TikTok 欧洲化站队 + AI Act 第5条禁令生效）、MFF 数字税峰会结果、11-28 KMCC 整改、C-643/25 判决
+
+# 2026-11-27（第二档）执行记录
+
+- 覆盖窗口 11-26~11-27（当日第二档，上档 201f00a/019dc2f 已收 11-24~26）；fetch 后本地与远程一致，无双管道冲突；起始仅记忆文件未提交改动
+- 新增 6 新闻 2026-407~412：欧盟特别峰会 MFF 未决+数字服务税获广泛政治支持（11-27）/ OpenAI/Anthropic 二轮 RFI 已答复、AI Act 首走完"调取—追问—评估"链（11-25）/ 荷兰 NGO 申请禁售 Meta 智能眼镜（11-26）/ 智利 FNE 罚苹果 $8000 万+强制开放 iOS（11-27）/ 马来西亚 MCMC 诉谷歌 6 亿令吉（11-25）/ KFTC 审查 Apple Intelligence 广告（11-27）
+- 配套：e183~e187 + 日历 2 节点 + dpa-uk-015 + Laws id2 刷新（updateTime 11-27）；统计卡未动
+- 排除：专家组例会=2026-405 已收（408 仅取二轮 RFI 新进展）；德奥欧洲化/澳洲 DDoC/EDPB 眼镜声明上档已收；TikTok €530M、Meta €1.2B 旧案重发；ICO 训诫内政部属公共部门；CNIL+HAS 指南属指引事务
+- 经验：2eu.brussels 本轮全站 000（历史稳定 200，疑似站点级临时不可达）→ RFI 改用 geroundtable；irish-presidency.consilium 子域本轮 200 可用（consilium 主站历史 403）
+- validate-links exit 0（新增失效 0）；build 2.26s 成功；提交 5decbf7 推送；Actions run 46040629890「Build and Deploy」success；线上 index-CsSKjMu4.js 已确认含全部新条目
+- HANDOVER 水位更新至 2026-412 / e187 / dpa-uk-015（另 eu-064/ie-018/de-005/fr-007/ch-004/tr-005 保持），新增第二档小节
+- 待跟进：12-17/18 峰会 MFF+数字税表决、12-01 Character.AI 拍卖裁决、12-02 电信部长会议+AI Act 第5条禁令、11-28 KMCC 整改、阿姆斯特丹 Meta 眼镜裁决、智利法院受理、KFTC 裁决、AI 办公室二轮评估、C-643/25、AWS/Azure 守门人
+
+# 2026-11-28 执行记录
+
+- 覆盖窗口 11-27~11-28；fetch 后本地与远程一致（5decbf7），无双管道冲突；起始仅记忆文件改动；仓库水位与 HANDOVER §4 一致（2026-412/e187/dpa-uk-015·eu-064）
+- 新增 4 条新闻：2026-413（荷兰DPA"暂勿购买"AI摄像眼镜警示，11-19 补录，涉雷鸟/Rokid 中国出海品牌）/ 2026-414（Meta Muse 英国上线 CMA/ICO/FCA 三监管联动，11-24）/ 2026-415（AI Office 嵌入式评估征询，11-27，digital-strategy 官方）/ 2026-416（欧委会确认浏览器竞争为 DMA 优先并与苹果磋商，11-27）
+- 配套：e188/e189（数组开头）+ dpa-uk-016（ICO 智能体AI声明，官方页 curl 200）+ 日历 12-09 节点 + Laws id1/id2 刷新（updateTime 11-28）；统计卡未动
+- 排除：欧委会"接受X透明度计划"=2026-07-15 旧事（官方清单证实）；马克龙施压=2025-12 旧闻；brusselspost 为 AI 聚合站不可直接采信
+- 链接经验：OWA 官网本机 curl 000 → 用 news.lavx.hu（200）；politico 付费墙；londonjournal 301→200 可用；ICO 官网本轮 curl 200（历史 Cloudflare 403，需逐次实测）
+- **基线清理**：rekabet.gov.tr 恢复可达，已从 link-baseline.json 移除（余 4 条）
+- validate-links exit 0（新增失效 0）；build 2.25s 成功；提交 2834684 推送；Actions run 46169208474「Build and Deploy」success；线上 index-CNuPFQoQ.js 已确认含 2026-413~416/e188/189/dpa-uk-016/暂勿购买/嵌入式评估/12-09
+- HANDOVER 水位更新至 2026-416 / e189 / dpa-uk-016，新增本节
+- 待跟进：12-01 Character.AI 拍卖裁决；12-02 电信部长会议+AI Act 第5条禁令；12-09 嵌入式评估截止；12-17/18 MFF；阿姆斯特丹眼镜裁决（12月中旬）；KMCC 11-28 整改落地；苹果浏览器磋商；ICO 2027 春指引；Muse 自愿监测；C-643/25；AWS/Azure 守门人
