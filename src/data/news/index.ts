@@ -1,4 +1,5 @@
 import type { NewsItem } from '@/types';
+import { news202612 } from './2026-12';
 import { news202611 } from './2026-11';
 import { news202610 } from './2026-10';
 import { news202609 } from './2026-09';
@@ -15,6 +16,7 @@ import { news2024 } from './2024';
 import { news2022 } from './2022';
 
 export const allNews: NewsItem[] = [
+  ...news202612,
   ...news202611,
   ...news202610,
   ...news202609,
