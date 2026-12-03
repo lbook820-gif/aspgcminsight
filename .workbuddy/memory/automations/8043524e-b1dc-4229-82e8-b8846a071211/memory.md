@@ -28,3 +28,15 @@
 - CSAR 一手源：csa-scientist-open-letter.org/<Mon><Year>（如 /Dec2026），联署人数随时间增长，写稿须标时点
 - 跨月必须新建月份文件并改 index.ts，否则新条目不上线
 - `npx tsc -b` 与 `npm run build` 口径不同：e46 缺 heat 属历史遗留，不阻断 vite 构建
+
+### 2026-12-03（覆盖窗口 12-01 ~ 12-03）
+- 起点：本地与远程一致（82ac889），幂等检查通过（无当日 daily update）
+- 新增 4 条新闻（2026-427~430）、执法 e196~e197、法规库 id2/id3 摘要刷新；水位 2026-430 / e197；顺手校正 HANDOVER 顶部水位表（原落后两次运行）
+- validate-links exit 0（有效 415 / 受限 21 / 基线 4 / 新增 0）；build 成功 2.17s；commit eed66ef 已推送；线上新包 index-CDbmkEBM.js 已含 2026-427~430
+- 构建期踩坑：4 条 overallImpact 误写 `'),` 致 esbuild 报错，已批量修正
+
+## 长期经验补充（2026-12-03）
+- **squidapplication.com 是高危聚合站**：会剥掉 AFP 原稿日期重发 2025 年旧闻（Shein 关停、CNIL cookie 罚款、X 上诉 1.2 亿），须用文中内部时间线反查后再用
+- digital-strategy `https://digital-strategy.ec.europa.eu/en/news` 列表页可直接 WebFetch（日期＋直链），是欧委会数字政策当日动作最快入口；presscorner 每日新闻 `MEX/26/NNNN` 的 API 可取全文但常无独立 IP 直链
+- ISMG 系（fraudtoday / bankinfosecurity）对 curl 403、WebFetch 可读全文并显示日期，与 El País 同属「curl 判受限＋WebFetch 核验」组合
+- MLex 摘要页 curl 返回 200（正文付费墙），可作「日期＋要点」引用源
