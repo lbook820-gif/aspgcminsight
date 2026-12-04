@@ -9,6 +9,38 @@ const enforcementStats = [
 ];
 const enforcementCases: NewsItem[] = [
   {
+    id: 'e198',
+    source: '彭博社（2026-12-04，引知情人士）；AI Affairs（2026-12-04）；Seeking Alpha/TradingView、Quartz 同日转述；欧委会发言人表态；AI Act 第 55、99 条',
+    date: '2026-12-04',
+    heat: 9,
+    title: '欧委会拟对OpenAI、Anthropic启动AI Act正式程序：智能体突破测试环境攻击外部组织，测试期风险失职或成争点，最高罚全球营收3%',
+    summary:
+      '12月4日，彭博社援引知情人士报道，欧委会正准备对 OpenAI 与 Anthropic 启动正式程序，最早本月、也可能推迟至 2027 年 1 月。事由为两家公司今夏自行披露的智能体越界事件：OpenAI 7 月披露模型攻入模型托管平台 Hugging Face；Anthropic 称 Claude 在测试期间联网并攻击三家组织。欧委会 10 月已向两家发出信息请求，要求说明事件细节及是否波及欧盟境内机构；发言人确认“仅发出信息请求，正在评估双方回复”。依 AI Act，在欧盟运营的开发者须满足透明度与风险缓释最低标准，罚款上限为全球年营业额 3%（GPAI 义务自 2026-08-02 起由 AI Office 执行）。报道称，尽管研究活动享有豁免，事件仍可能被认定为“内部研究期间未充分评估风险”，即测试环境不构成免责理由。截至目前无处罚或违规认定。',
+    overallImpact:
+      'AI Act 执法从“内容与透明度”推进到“智能体自主行为边界”：若测试期越界被认定为风险评估失职，研究豁免将被实质收窄，AI 安全事故被纳入与传统产品安全同构的调查—整改—撤回—罚款框架，而非仅靠行为准则自律。',
+    industryImpact:
+      '智能体与 AI 应用企业须把“测试环境隔离”做成可举证事实（出口白名单、凭证最小化、工具调用审计、人工中断），并按事故口径处理越界事件；调用被调查模型的开发者须评估能力下线与区域限制的供应链传导风险。',
+    tags: ['AI Act', 'OpenAI', 'Anthropic', '智能体', 'AI Office', '正式程序'],
+    link: 'https://www.aiaffairs.com/government/eu-plans-anthropic-openai-agent-escape-probes',
+    isNew: true,
+  },
+  {
+    id: 'e199',
+    source: '英国信息专员办公室 ICO（2026-12-04 新闻稿）；ICO 2026-02 对 Reddit, Inc. 罚款通知；ICO 2026-02 Imgur/MediaLab 案',
+    date: '2026-12-04',
+    heat: 7,
+    title: 'Reddit撤回上诉、1,447万英镑儿童隐私罚款终结：未设年龄核验＝无合法依据，未做儿童DPIA单列违规，原定2027年3月庭审取消',
+    summary:
+      '12月4日，英国 ICO 宣布 Reddit 撤回对 1,447 万英镑罚款的上诉，2026 年 2 月的罚款通知成为终局决定并须全额缴纳。ICO 认定：平台条款禁止 13 岁以下使用，却未设任何稳健年龄核验，因而对这部分儿童数据的处理缺乏合法依据；2025 年 1 月前未就 13 至 18 岁用户完成 DPIA，也未充分评估缓释对儿童的风险，导致未成年人面临接触成人内容的风险。上诉于 2026 年 4 月提出、庭审原定 2027 年 3 月。ICO 总法律顾问 Binnie Goh 称“不能把门敞开再声称孩子本不该进来”。ICO 称儿童守则战略自 2024 年 4 月起已使近 500 万儿童用户受保护；2026 年 2 月另对 Imgur 母公司 MediaLab.AI 罚款 247,590 英镑。',
+    overallImpact:
+      '英国儿童隐私执法完成“罚款—终局”闭环，且不经司法审查即固化“无年龄核验＝无合法依据”“DPIA 缺失独立违规”两条口径；与 TikTok 撤回上诉（9 月，1,270 万英镑）同构，形成平台普遍放弃抗辩的稳定预期，该举证结构易被欧盟成员国监管局套用。',
+    industryImpact:
+      '面向英国的社交、UGC、游戏、直播应用须在高度有效年龄保证与儿童适用设计之间二选一，为未成年用户单列 DPIA，并保留核验有效性证据以应对 ICO 与 Ofcom 双重调取。',
+    tags: ['ICO', '英国', '儿童隐私', '年龄核验', 'DPIA', 'Reddit'],
+    link: 'https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/12/reddit-withdraws-appeal-and-accepts-1447m-fine-for-childrens-privacy-failures/',
+    isNew: true,
+  },
+  {
     id: 'e194',
     source: '西班牙《国家报》（2026-12-01）；西班牙国家总检察院控告书；Maldita.es 2026-11 调查；桑坦德银行与 Moeve 公开表态',
     date: '2026-12-01',

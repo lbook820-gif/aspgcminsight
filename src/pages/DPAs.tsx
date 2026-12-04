@@ -5,6 +5,22 @@ import type { NewsItem } from '@/types';
 
 const dpaUpdates: NewsItem[] = [
   {
+    id: 'dpa-uk-017',
+    source: '英国信息专员办公室 ICO（2026-12-04 新闻稿与执行记录）；ICO 2026-02 Reddit, Inc. 罚款通知；ICO 儿童守则战略进展',
+    date: '2026-12-04',
+    heat: 7,
+    title: 'ICO：Reddit撤回上诉，1,447万英镑儿童隐私罚款终局生效——“没做年龄核验就没有合法依据”，儿童DPIA缺失单独成罪',
+    summary:
+      '2026年12月4日，ICO 宣布 Reddit 撤回其 2026 年 4 月提出的上诉，2026 年 2 月签发的 1,447 万英镑罚款通知成为终局决定、须全额缴纳，原定 2027 年 3 月的庭审取消。ICO 认定平台服务条款禁止 13 岁以下儿童使用，却未设置稳健年龄核验，因而不具备处理这些儿童个人信息的合法依据；2025 年 1 月前亦未就 13 至 18 岁用户开展 DPIA，未充分评估与缓释儿童接触成人内容等风险。总法律顾问 Binnie Goh 表示，平台必须评估未成年用户风险并设置有效年龄核验，“你不能把门敞开，然后声称孩子本不该进来”。ICO 称其儿童守则战略（2024 年 4 月启动）已推动多家头部平台整改、估计保护近 500 万名儿童用户；2026 年 2 月另对 Imgur 母公司 MediaLab.AI 罚款 247,590 英镑。该案与 2026 年 9 月 TikTok 接受 1,270 万英镑罚款并撤回两起上诉形成同一路径：平台在开庭前放弃抗辩，监管口径未经司法审查即固化。',
+    overallImpact:
+      '英国把儿童数据保护从“原则倡导”推入“结构性归责”：条款禁止＋无核验即等于无合法依据，DPIA 缺失独立成立，两者不必证明实际损害。平台放弃上诉使该口径无需经受法庭检验即成事实先例，也为 ICO 在《在线安全法》年龄保证执法中提供可直接引用的论证模板。',
+    industryImpact:
+      '对在英国运营的社交、UGC、游戏、直播与内容社区应用：年龄核验须达到“高度有效”标准或转为儿童适用设计，不能仅靠条款声明；须为未成年用户单列 DPIA 并覆盖推荐、私信、成瘾性设计与留存；保留误判率、绕过率与复核记录，以备 ICO 与 Ofcom 同时调取。',
+    tags: ['ICO', '英国', '儿童隐私', '年龄核验', 'DPIA', 'Reddit'],
+    link: 'https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/12/reddit-withdraws-appeal-and-accepts-1447m-fine-for-childrens-privacy-failures/',
+    isNew: true,
+  },
+  {
     id: 'dpa-uk-016',
     source: '英国信息专员办公室 ICO（官方博客，执行总监 William Malcolm，2026-11-24）；Freevacy/Privacy Prep 同日报道',
     date: '2026-11-24',
