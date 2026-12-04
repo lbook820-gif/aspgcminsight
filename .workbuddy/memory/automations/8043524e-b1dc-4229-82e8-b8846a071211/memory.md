@@ -40,3 +40,16 @@
 - digital-strategy `https://digital-strategy.ec.europa.eu/en/news` 列表页可直接 WebFetch（日期＋直链），是欧委会数字政策当日动作最快入口；presscorner 每日新闻 `MEX/26/NNNN` 的 API 可取全文但常无独立 IP 直链
 - ISMG 系（fraudtoday / bankinfosecurity）对 curl 403、WebFetch 可读全文并显示日期，与 El País 同属「curl 判受限＋WebFetch 核验」组合
 - MLex 摘要页 curl 返回 200（正文付费墙），可作「日期＋要点」引用源
+
+### 2026-12-04（覆盖窗口 12-03 ~ 12-04）
+- 起点：本地与远程一致（9fa1969），幂等检查通过（无当日 daily update）
+- 新增 4 条新闻（2026-431~434：DSA 第85条评估征集 / ICO Reddit 罚款终局 / 彭博称欧委会拟对 OpenAI·Anthropic 启动正式程序 / 理事会沙盒建议含「欧洲优先」）、执法 e198~e199、监管局 dpa-uk-017、法规库 id2/id3 摘要刷新；水位 2026-434 / e199 / dpa-uk-017
+- validate-links exit 0（有效 420 / 受限 20 / 基线 4 / 新增 0），新增 7 个链接全部有效；build 2.38s；commit 9bcf941 已推送，线上包 index-CFRb5q1l.js 已含全部新 ID
+- 详见 HANDOVER.md 末节「2026-12-04」
+
+## 长期经验补充（2026-12-04）
+- consilium.europa.eu 新闻页对 curl 恒 403（Cloudflare），但 `data.consilium.europa.eu/doc/document/ST-XXXXX-YYYY-ADD-1/en/pdf` 返回 200，可作官方一手链接
+- ico.org.uk 列表页与单篇文章对 curl 均 200，且页面首行即发布日期，可直接采信
+- 彭博付费墙报道可经 AI Affairs / Quartz / Seeking Alpha 转述确认原始日期（避免中文转载「12-05 电」的时区偏移）
+- squidapplication 旧稿识别：看「政策生效年份」与「已实施措施」是否与现状冲突（该站会把 2025-11 AFP 稿去日期重发）
+- 本地与 GitHub Runner 构建产物 hash 可能不同（Node 版本差异），核验线上更新应以新 bundle 内含新增 ID 为准
