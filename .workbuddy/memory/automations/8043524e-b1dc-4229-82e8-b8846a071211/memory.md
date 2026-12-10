@@ -53,3 +53,14 @@
 - 彭博付费墙报道可经 AI Affairs / Quartz / Seeking Alpha 转述确认原始日期（避免中文转载「12-05 电」的时区偏移）
 - squidapplication 旧稿识别：看「政策生效年份」与「已实施措施」是否与现状冲突（该站会把 2025-11 AFP 稿去日期重发）
 - 本地与 GitHub Runner 构建产物 hash 可能不同（Node 版本差异），核验线上更新应以新 bundle 内含新增 ID 为准
+
+### 2026-12-08（覆盖窗口 12-04 ~ 12-08）
+- 起点：本地与远程一致（9f5c07a），幂等检查通过；水位与 HANDOVER 记录一致（新闻 2026-434 / e199 / DPA 各前缀 / 法规库 17），无需校正
+- 新增 4 条新闻（2026-435~438：欧委会首次把 AWS/Azure 认定为 DMA 云守门人 / Meta Muse 智能体登陆欧盟 / 爱尔兰 DPC AI 智能体训练声明 / Character.AI 破产拍卖结果）、执法 e200~e201、DPA dpa-ie-019 与 dpa-eu-065、法规库 id1(DMA)/id4(GDPR) 摘要刷新；水位 2026-438 / e201 / dpa-eu-065 / dpa-ie-019
+- validate-links exit 0（无新增失效）；build 2.26s；提交 8792064 已推送；线上新 bundle index-DS621wYv.js 含全部 8 个新增 ID
+- 排除项：X 1.2 亿欧元罚单系 2025-12-05 旧闻被内容农场重发，不收录；CSAR 12-08 第七次三方会谈截至执行时无公开结果，不收录
+
+## 长期经验补充（2026-12-08）
+- curl 直接下载 GitHub Pages 单 chunk（2.5MB）常在网络层被截断（本次 4m33s 只下到 851KB 而报错 MISSING）——先用 `curl -sIL` 读 Content-Length 比对本地字节数；截断时用 `-r` 范围请求分 3 段下载再 cat 合并，即可完整核验
+- 核验线上部署不能只看单个 ID：先确认 index.html 的 script 引用已换新 bundle（旧 hP5pfGwd→新 DS621wYv），bundle 字节数对得上 Content-Length 才有意义
+- WebFetch 对 github.io 返回「local fallback disabled」是环境限制，非站点故障；改用 curl 取 index.html + 分段下载 bundle 验证即可
