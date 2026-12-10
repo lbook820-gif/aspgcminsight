@@ -64,3 +64,15 @@
 - curl 直接下载 GitHub Pages 单 chunk（2.5MB）常在网络层被截断（本次 4m33s 只下到 851KB 而报错 MISSING）——先用 `curl -sIL` 读 Content-Length 比对本地字节数；截断时用 `-r` 范围请求分 3 段下载再 cat 合并，即可完整核验
 - 核验线上部署不能只看单个 ID：先确认 index.html 的 script 引用已换新 bundle（旧 hP5pfGwd→新 DS621wYv），bundle 字节数对得上 Content-Length 才有意义
 - WebFetch 对 github.io 返回「local fallback disabled」是环境限制，非站点故障；改用 curl 取 index.html + 分段下载 bundle 验证即可
+
+### 2026-12-10（覆盖窗口 12-08 ~ 12-10）
+- 起点：本地与远程一致（8792064），幂等检查通过；HANDOVER 顶部水位表原落后（记为 2026-434/e199），已校正为实际 2026-438/e201 并更新到本轮结果
+- 新增 6 条新闻（2026-439~444：英国 16 岁社媒门槛 / CSAR 第七次三方会谈破裂 / 数字欧元政治协议 / 欧洲产品法提案 / 澳洲 TikTok 首张罚单+儿童隐私准则 / CNIL DGFIP 整改令）、执法 e202、监管局 dpa-fr-008、法规库 id14/15/17 状态刷新；水位 2026-444 / e202 / dpa-fr-008
+- validate-links exit 0（有效 419 / 受限 31 / 基线 4 / 新增 0）；build 2.24s；commit c230e8a + 1bd53ef 已推送；线上新包 index-D70M9J4Y.js（字节数与 Content-Length 一致）含全部新 ID
+
+## 长期经验补充（2026-12-10）
+- `www.esafety.gov.au` 本机 curl 返回 000（网络层），WebFetch 可读全文、日期在页面首行「10/12/26」；条目链接改挂 ABC News（200）更稳
+- `cnil.fr` 文章 slug 不能由标题推断（3 条试错全 404），但短 slug `/fr/mise-en-demeure-dgfip` 有效；采信前必须 WebFetch 核对标题与「发布时间」
+- gov.uk 新闻稿＋部长下议院声明对 curl 均 200、首段含日期，优于中文转载（易出现「12-07 声明/12-08 提交」时区混淆）
+- 理事会—议会共同成果：consilium 新闻稿 curl 恒 403，改挂 europarl press-room（200）作条目链接
+- 检索旧闻识别新增两条特征：「政策生效年份」与「已实施措施」与现状冲突（WhatsApp €50M=2019、TikTok €530M=2025 均被聚合站重发）
