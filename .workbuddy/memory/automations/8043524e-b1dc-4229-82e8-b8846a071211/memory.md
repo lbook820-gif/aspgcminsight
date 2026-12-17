@@ -76,3 +76,16 @@
 - gov.uk 新闻稿＋部长下议院声明对 curl 均 200、首段含日期，优于中文转载（易出现「12-07 声明/12-08 提交」时区混淆）
 - 理事会—议会共同成果：consilium 新闻稿 curl 恒 403，改挂 europarl press-room（200）作条目链接
 - 检索旧闻识别新增两条特征：「政策生效年份」与「已实施措施」与现状冲突（WhatsApp €50M=2019、TikTok €530M=2025 均被聚合站重发）
+
+### 2026-12-17（覆盖窗口 12-10 ~ 12-17，含 12-14 未提交补录）
+- 起点：本地与远程一致（8573c78），但工作区有 12-14 写入未提交的改动（2026-445~448、e203、dpa-uk-018、法规库 id18、2026-07 一处链接替换）；逐条核验后并入本轮提交
+- 新增 11 条新闻（2026-445~455）、执法 e204~e206、监管局 dpa-eu-066/dpa-fr-009/dpa-uk-019、法规库新增 id19（质量就业法案）+ id3(DSA) 摘要刷新；水位 2026-455 / e206 / dpa-eu-066 / 法规库 19
+- validate-links exit 0（有效 441 / 受限 21 / 基线 4 / 新增 0）；build 2.41s（index-BPd402Zx.js）；commit 23d406c 已推送
+- 重点：TikTok 19.1 亿欧元 DSA 罚单（12-17，IP/26/2854）、法国竞争管理局 Meta 2.75 亿欧元（12-15）、英国 CMA 强制 Meta 恢复 WhatsApp 第三方 AI 智能体（12-14）、AliExpress 整改计划（12-16）、DSA 可信举报者指南（12-16）、EDPB 第 10 条意见与法国处理者认证（12-16）、Quality Jobs Act 提案（12-15）
+
+## 长期经验补充（2026-12-17）
+- **开工先看 `git status`**：上一轮（12-14）写入了 4 条新闻等改动但未提交/未推送（疑执行中断），必须先核验再决定沿用或修正，否则 `git pull --rebase` 会因脏工作区失败
+- presscorner API 文档结构：`publishDate` 在顶层，标题/正文在 `docuLanguageResource.title/htmlContent`；`api/search?language=en&text=...` 可用于反查中文检索到的提案编号（如 Quality Jobs Act → IP/26/2807）
+- `cpsc.gov` 对 curl 恒 403（Akamai），WebFetch 可取全文（召回号/日期/SKU/units/incidents 齐全），属「curl 判受限＋WebFetch 核验」组合
+- `autoritedelaconcurrence.fr/en/...` 与 `gov.uk/government/news/...` 对 curl 均 200，首行即日期，适合直接作条目链接
+- 线上部署核验：`curl -s https://lbook820-gif.github.io/aspgcminsight/ | grep -o 'assets/index-[^"]*\.js'` 看 index.html 引用的新 bundle；新包需覆盖字节数并含新 ID
