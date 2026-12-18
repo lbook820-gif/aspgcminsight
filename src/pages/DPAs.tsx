@@ -5,6 +5,38 @@ import type { NewsItem } from '@/types';
 
 const dpaUpdates: NewsItem[] = [
   {
+    id: 'dpa-uk-020',
+    source: '英国高等法院 2026-12-18 判决 R (Meta Platforms, Inc.) v Ofcom [2026] EWHC 3376 (Admin)；路透社 2026-12-18 报道；《2023年在线安全法》与《2025年合格全球营收条例》（SI 2025/1032）；Ofcom 回应',
+    date: '2026-12-18',
+    heat: 7,
+    title: '英国高等法院驳回Meta对Ofcom的司法审查：按“合格全球营收”计收OSA费用与最高10%全球营业额罚款合法，Meta两个月内第二次败诉',
+    summary:
+      '2026年12月18日，伦敦高等法院（Sir Mark Warby 与 Mr Justice Nicklin）驳回 Meta 对 Ofcom 依《2023年在线安全法》制定的《2025年合格全球营收条例》的司法审查。Meta 主张以全球服务营收界定合格全球营收（QWR）不成比例：年 QWR 超过 2.5 亿英镑须缴年度监管费，违规最高可罚 QWR 的 10% 或 1,800 万英镑（取高者）。法院认定条款在议会授权范围内、Ofcom 的决定并非不合理，10% 只是上限，具体处罚仍须符合比例原则。Ofcom 欢迎判决；Meta 表示失望。这是 Ofcom 两个月内第二次在对 Meta 的诉讼中胜诉（10 月法院驳回 Meta、TikTok、X 对信息请求权的联合挑战）；Roblox、Quora、WhatsApp 与 Instagram 对 Category 1 指定的司法审查仍在审理。',
+    overallImpact:
+      '确认英国在线安全监管的费用与罚款上限可直接挂钩全球营业额，平台以司法审查拖延或削弱 Ofcom 执法权的空间收窄；与欧盟 DSA/DMA、澳大利亚在线安全法的全球营收罚则逻辑一致。',
+    industryImpact:
+      '对在英国运营且合格全球营收超 2.5 亿英镑的出海平台：按全球营收测算 OSA 年费与最高罚款敞口；按最短时限回应 Ofcom 信息请求与风险评估；关注 Category 1 附加义务与后续诉讼；把英国 OSA 与欧盟 DSA 等规则做成统一底稿与法域差异表。',
+    tags: ['Ofcom', 'Meta', '英国', '在线安全法', '高等法院', '罚款上限'],
+    link: 'https://www.thestar.com.my/tech/tech-news/2026/12/18/meta-legal-challenge-against-uk-media-regulator-fails',
+    isNew: true,
+  },
+  {
+    id: 'dpa-ie-020',
+    source: '爱尔兰数据保护委员会（DPC）2026-12-18 声明「DPC Statement on letters published by UN Special Rapporteurs」；联合国特别报告员 Ana Brian Nougrères 与 Margaret Satterthwaite 2026-10-14 致爱尔兰政府信函（12-14 公开）；DPC 2026-12-04 AI 智能体与模型训练声明',
+    date: '2026-12-18',
+    heat: 7,
+    title: '爱尔兰DPC公开驳回联合国特别报告员对其独立性的关切：涉Meta、Stripe任职的专员已回避，强调累计罚款逾44亿欧元占全欧58%',
+    summary:
+      '2026年12月18日，爱尔兰 DPC 发表声明，完全拒绝联合国特别报告员 Ana Brian Nougrères 与 Margaret Satterthwaite 在 10 月 14 日致爱尔兰政府信函中对其独立性提出的关切（信函 12 月 14 日公开），批评几乎全部集中于专员 Sweeney 的过往任职（Meta 2015–2021、Stripe 2021–2022）。DPC 强调专员为法定官员，受《公职伦理法》《游说法》《官方机密法》《2018年数据保护法》与 GDPR 第 54(2) 条约束；无专员持有损害独立性的财务利益（Sweeney 不持有任何公司股份，自 2025 年被确定为首选人选前已如此，5 月 1 日向公务任命服务局确认并历经三个月审查）；Hogan 与 Sweeney 自就职首日起分别就与前雇主相关事项主动回避，Sweeney 将持续回避 Meta（2015–2021）与 Stripe（2021–2022）任职期间发生或产生的事项。DPC 称已于 12 月 10 日向 Satterthwaite 当面说明。DPC 同时列举执法记录：罚款累计逾 44 亿欧元，占 GDPR 生效以来欧盟/欧洲经济区罚款总额 58% 以上；最近包括 Google Ireland 4.03 亿欧元、MTCH（Tinder）1,100 万欧元；并对 Facebook、Instagram、TikTok 等纠正令持续监督。',
+    overallImpact:
+      '欧盟最大数据保护监管机构罕见公开反击联合国对其独立性的质疑，争点表面是“旋转门”履历，实质是爱尔兰作为跨国科技公司欧盟总部监管者的制度公信力。“前 Meta 员工参与涉 Meta 事务”的争议不会消失，可能在后续上诉或司法审查中被援引；DPC 为证明独立性亦有动力保持对大型科技平台的强硬执法。',
+    industryImpact:
+      '对以爱尔兰为欧盟总部或首席监管机关的出海企业：关注专员回避范围对涉 Meta 及类似人事关联案件进度的影响；在与 DPC 的正式程序及诉讼中保留程序公正与独立性异议记录；配合 DPC 12 月 4 日承诺口径，私人通信与特殊类别数据不得用于 AI 训练并保留可核查证据；评估欧盟总部选址时纳入监管独立性与案件积压因素。',
+    tags: ['爱尔兰DPC', '独立性', '联合国特别报告员', '回避', 'GDPR', 'Meta', 'AI智能体'],
+    link: 'https://www.dataprotection.ie/en/dpc-statement-letters-published-un-special-rapporteurs',
+    isNew: true,
+  },
+  {
     id: 'dpa-eu-066',
     source: '欧洲数据保护委员会（EDPB）2026-12-16 新闻稿与第 38/2026 号 Art.64 意见、第 39/2026 号意见；瑞典数据保护机构依 GDPR 第 64(2) 条请求；法国 CNIL 制定的“GDPR Processor”认证标准；GDPR 第 10 条、第 42(5) 条',
     date: '2026-12-16',

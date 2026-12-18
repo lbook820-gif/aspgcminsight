@@ -67,11 +67,11 @@ src/data/dynamicCards.ts      ← 首页入口卡片
 
 ### ID 规则（全局唯一，新增必须递增）
 
-| 数据源 | 格式 | 当前最大（2026-12-17） |
+| 数据源 | 格式 | 当前最大（2026-12-18） |
 |---|---|---|
-| 主新闻流 | `2026-NNN` | **2026-455**（12 月文件为 `2026-12.ts`，index.ts 已同步） |
-| 执法动态 | `eN` | **e206**（注：`e33`/`e44`/`e60`/`e61`/`e62` 历史缺号） |
-| 各国监管局 | `dpa-{eu\|ie\|uk\|tr\|fr\|de\|ch}-NNN` | dpa-eu-066 / dpa-ie-019 / dpa-de-005 / dpa-fr-009 / dpa-ch-004 / dpa-uk-019 / dpa-tr-005 |
+| 主新闻流 | `2026-NNN` | **2026-463**（12 月文件为 `2026-12.ts`，index.ts 已同步） |
+| 执法动态 | `eN` | **e209**（注：`e33`/`e44`/`e60`/`e61`/`e62` 历史缺号） |
+| 各国监管局 | `dpa-{eu\|ie\|uk\|tr\|fr\|de\|ch}-NNN` | dpa-eu-066 / dpa-ie-020 / dpa-de-005 / dpa-fr-009 / dpa-ch-004 / dpa-uk-020 / dpa-tr-005 |
 | 法规库 | `N` | **19** |
 | 法规库行业动态 | `iN` | **i6** |
 | 首页卡片 | `N` | 1–6 |
@@ -1272,3 +1272,28 @@ OpenClaw Cron），提交时间戳一律是北京时间 `00:36` 前后、时区 
 **待跟进**：TikTok 是否向欧盟普通法院起诉及临时救济申请；法国 Meta 决定正式文本与上诉；CMA WhatsApp 调查进展（Meta 是否于 5 个工作日内改条款、2027-01 合规报告）；AliExpress 2027-09-04 实施截止与独立审计；EDPB 第 10 条意见在各国 DPA 的落地；《质量就业法案》两院审议。
 
 **经验**：①12-14 曾写入数据但未提交（疑执行中断），本轮以 `git status` 发现并逐条 WebFetch/curl 复核后并入当日提交——每次开工先看工作区是否有未提交的数据改动；②`ec.europa.eu/commission/presscorner/api/documents` 返回结构中发布日期在顶层 `publishDate`，标题/正文在 `docuLanguageResource` 内；③`cpsc.gov` 对 curl 恒 403（Akamai），但 WebFetch 可读全文且字段完整（召回号、日期、SKU、units），属「curl 判受限＋WebFetch 核验」组合；④`autoritedelaconcurrence.fr` 英文页与 `gov.uk` 新闻稿对 curl 均 200，首行即日期；⑤presscorner 有 `api/search?language=en&text=...` 可快速定位当日提案（如 Quality Jobs Act 由中文检索反查 IP/26/2807）。
+
+
+## 2026-12-18（覆盖窗口 12-17 ~ 12-18，含 12-15/12-16 两处补录）
+
+**起点**：`git pull --rebase origin main` 已是最新（10b5712），工作区仅自动化记忆改动（先 stash 后 pop）；幂等检查通过（无 `daily update 2026-12-18`）；水位与 HANDOVER 记录一致（2026-455 / e206 / dpa-eu-066 / 法规库 19）。
+
+**新增 8 条新闻（2026-456~463）**：
+- `2026-456`（heat 9，date 2026-12-16，补录）：FTC 与 Google 达成 10 亿美元 COPPA 和解（史上最高，为 TikTok 4 亿美元纪录的 2.5 倍）——2025-04 家长通知把 Gemini 藏在折叠栏后且未说明默认开启、2025-05 把青少年版直接推给 13 岁以下儿童、搜索 AI 模式不可关闭；FTC 2-0 票提交合意最终命令（N.D. Cal.，须法院批准，Google 不承认不否认）；命令须提供无 AI 聊天搜索版、家长/学校开关（不得加价或报复）、删除未经同意收集的儿童数据、合规计划。链接用环球网（FTC 官网对 Node/curl 令牌返回 404，无法用作脚本校验链接，但已 WebFetch 核验原文）。属“重大事件发现即收录”补录（12-17 档遗漏）。
+- `2026-457`（heat 7，date 2026-12-18）：爱尔兰 DPC 公开驳回联合国特别报告员 Ana Brian Nougrères 与 Margaret Satterthwaite 对其独立性的关切（10-14 信函 12-14 公开）——争议集中于专员 Sweeney 的 Meta（2015–2021）/Stripe（2021–2022）任职；DPC 称无财务利益、Sweeney 2025-05-01 向 PAS 确认不持股并历经三个月审查、Hogan 与 Sweeney 就职首日即约定回避，Sweeney 将持续回避任内相关事项；列举累计罚款逾 €44 亿、占全欧 58%+，最近 Google Ireland €4.03 亿、MTCH €1,100 万。
+- `2026-458`（heat 7，date 2026-12-16）：104 名欧洲及法国议员（Yon-Courtin 牵头，法国儿童事务高级专员 El Haïry 参与）联名致函欧委会 Virkkunen 与 McGrath，要求依 GPSR 开展全欧协调检查并暂停销售可对话儿童 AI 玩具至安全性获证、Safety Gate 通报、协调管控广告营销、引入涵盖情感依赖与录音/个人数据的评估标准，并指 AI 高风险义务 2028-08-02、玩具安全条例 2030-08-01 才适用，EU KIDS Act 与 Digital Fairness Act 均应覆盖玩具内聊天机器人；150+ 儿童保护组织向主要电商平台发类似要求；荷兰 12-17 启动 KIA 评估（结果预计 2027 Q2），bol 已下架。
+- `2026-459`（heat 7，date 2026-12-18）：英国高等法院驳回 Meta 对 Ofcom 的司法审查（R (Meta) v Ofcom [2026] EWHC 3376 (Admin)）——维持按合格全球营收（QWR）计收 OSA 年费（QWR > £2.5 亿）与最高罚款（QWR 10% 或 £1,800 万取高），认定属议会授权且非不合理、10% 仅为上限；Ofcom 两个月内第二次胜诉（10 月驳回 Meta/TikTok/X 信息请求挑战），Roblox/Quora/WhatsApp/Instagram 的 Category 1 挑战待审。链接路透社经 The Star 转载（200）。
+- `2026-460`（heat 6，date 2026-12-18）：欧委会 DG CNECT、澳大利亚 eSafety 与英国 Ofcom 第四次儿童在线安全三方会谈（12-17，12-18 发布纪要）——交换年龄延迟与安全 by design 经验（澳最低年龄令与数字注意义务、欧盟 KIDS Act 筹备含特别小组报告、英国 16 岁年龄核验），讨论年龄保证互操作与 EU AV blueprint，2027 年继续；巴西 ANPD 曾以观察员参加第三次会议。
+- `2026-461`（heat 5，date 2026-12-17）：波兰 UODO 两笔 GDPR 罚单经 EDPB 国家新闻公布——DPD Poland €2,728,232（未与外部承运商签第 28 条 DPA €1,488,126；自动授权无效/无内部授权政策 €1,240,106；决定日 2026-02-05）；Glovo 运营商 Restaurant Partner Polska €1,404,000（欺诈风控要求上传身份证件扫描件，仅依第 6(1)(f) 正当利益不足，违反第 5(1)(a)(c)、5(2)、6(1)；决定日 2026-02-19）。
+- `2026-462`（heat 6，date 2026-12-16，补录）：巴西参议院 39-34 通过 PL 4675/2025“数字市场法案”（众院 12-03 以 311-160 通过，文本未改），送卢拉签署（15 工作日）；CADE 新设特别监督局，门槛全球 R$500 亿或巴西 R$50 亿＋六项累积标准＋生态守门条件，认定最长 6 年、义务须另案设定（透明度/数据携带/可收费互操作/第三方应用商店/禁自我优待等），须设巴西办事处，罚最高 R$500 万及日罚，明文禁止干预内容审核；公布后 60 天生效。
+- `2026-463`（heat 6，date 2026-12-15，补录）：欧洲议会通过 PSD3 与 PSR——欺诈损失向 PSP 倾斜、冒充银行全额退款（15 个工作日处理）、欺诈数据共享、远程提额 4 小时生效、DSA 基础上平台未删欺诈内容须向赔付的 PSP 赔偿、人工客服、移动设备商与电子服务商须以 FRAND 允许应用存储/传输支付数据；公布后 20 天生效，PSR 21 个月适用，IBAN/姓名核验 27 个月。
+
+**配套**：执法 e207（Google FTC）/ e208（波兰 UODO）/ e209（Meta v Ofcom）；监管局 dpa-ie-020（DPC 独立性声明）、dpa-uk-020（Ofcom/高等法院）；法规库 id `12`（EU KIDS Act，status 更新＋补 12-16 联名信与 12-17 三方会谈）、id `2`（AI Act，补 12-16 AI 玩具联名信）；updateTime 均 2026-12-18。执法统计卡未动（沿用旧例）。
+
+**排除**：①TikTok €19.1 亿罚单与 Meta 法国 €2.75 亿、CMA WhatsApp 临时措施＝2026-449~451/e204~e206 已收录（12-17 当日），TikTok 上诉表态为同日回应；②ICO 12-16 对 NHS Dumfries and Galloway £102,900 罚款（苏格兰公共医疗，非大厂/小额，沿用不收录）；③Ofcom 12-17 致 UK 平台公开信（毒品助燃性侵内容风险）与 12-17 FCA 罚 Equifax £781k——非核心赛道；④CMA 12-18 建筑卡特尔临时认定——非数字市场；⑤丹麦 12-17 通过 AI 执行法案 L 3、EDPS 12-17 Art.50 传输克减指引、CJEU 匈牙利 ESI 案——国家级/程序性，非移动应用核心；⑥Amazon CAT 集体诉讼认证（12-17）与 104 议员 AI 玩具信相比优先级低，未收录；⑦美国多州总检察长诉 AI 公司、X Grok 爱尔兰调查等未获官方源确认，不收录；⑧12-17 EU 理事会通过欧洲商业钱包立场＝2026-446 后续程序，不重复。
+
+**结果**：validate-links **exit 0**（有效 437 / 疑似受限 33 / 基线内失效 4 / 新增失效 0）；build 成功（2.52s，单 chunk 2.68MB，`index-Cm5D3Jdi.js`）；水位 **2026-463 / e209 / dpa-ie-020 / dpa-uk-020 / 法规库 19**。
+
+**待跟进**：FTC–Google 合意命令法院批准与执行；DPC 独立性争议后续（联合国、欧洲议会、上诉案件是否援引）；卢拉对 PL 4675 的签署/否决、CADE 实施细则与首批指定；PSD3/PSR 刊登官方公报与 EBA 技术标准；英国 Category 1 指定诉讼（Roblox/Quora/WhatsApp/Instagram）；荷兰 KIA 结果（2027 Q2）与 EU KIDS Act 立法；AI 玩具类目下架是否扩散；波兰两案上诉。
+
+**经验**：①`ftc.gov` 对本机 Node/curl（即使带 Chrome UA、走 HEAD/GET）返回 404（Akamai 令牌拦截），但 WebFetch 可读全文——此类官网页不能直接作条目链接（会被 validate-links 判为失效），须改用可 200 的权威转载（如环球网）并在 source 注明官方稿；②`europarl.europa.eu` 新闻稿页对 curl 200 且首行含日期；③`thestar.com.my` 转载路透稿对 curl 200，可作英国法院/监管类条目稳定链接；④`huanqiu.com` 对 curl 200；⑤巴西参院法案无稳定官方直链，用 techpolicylaw.org 更新页（200，引 Agência Senado）并在 source 说明；⑥MLex 摘要页 200 可用于无法取得官方原件的联名信/提案类条目（注明日期与来源）。

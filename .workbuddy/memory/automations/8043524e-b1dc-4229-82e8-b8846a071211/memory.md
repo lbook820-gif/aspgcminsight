@@ -89,3 +89,17 @@
 - `cpsc.gov` 对 curl 恒 403（Akamai），WebFetch 可取全文（召回号/日期/SKU/units/incidents 齐全），属「curl 判受限＋WebFetch 核验」组合
 - `autoritedelaconcurrence.fr/en/...` 与 `gov.uk/government/news/...` 对 curl 均 200，首行即日期，适合直接作条目链接
 - 线上部署核验：`curl -s https://lbook820-gif.github.io/aspgcminsight/ | grep -o 'assets/index-[^"]*\.js'` 看 index.html 引用的新 bundle；新包需覆盖字节数并含新 ID
+
+### 2026-12-17 17:00（补跑触发）
+- `git pull --rebase origin main` 成功（已是最新）；幂等检查命中 `23d406c feat: daily update 2026-12-17`
+- 判定今日更新已完成，跳过采集、写入、验证与发布；未产生变更
+
+### 2026-12-18
+- 起点：10b5712 已是最新（先 stash 自动化记忆改动再 pull --rebase 后 pop）；幂等检查通过（无 daily update 2026-12-18）；水位 2026-455 / e206 / 法规库 19 一致
+- 新增 8 条新闻（2026-456~463：FTC–Google $10 亿 COPPA 和解补录、DPC 驳回联合国独立性关切、104 议员 AI 玩具联名信、英国高院驳回 Meta 诉 Ofcom、EU–澳–英三方儿童安全会谈、波兰 UODO 罚 DPD/Glovo、巴西参院通过 PL 4675、欧洲议会通过 PSD3/PSR）、执法 e207~e209、监管局 dpa-ie-020 / dpa-uk-020、法规库 id12/id2 刷新；水位 2026-463 / e209 / dpa-ie-020 / dpa-uk-020
+- validate-links exit 0（有效 437 / 受限 33 / 基线内 4 / 新增 0）；build 2.52s（index-Cm5D3Jdi.js）；已提交推送，详见 HANDOVER 末节「2026-12-18」
+
+### 长期经验补充（2026-12-18）
+- `ftc.gov` 对 Node/curl 恒 404（Akamai 令牌拦截），WebFetch 可读全文；不能作条目链接（validate-links 判失效），改用 200 的权威转载（环球网等）并在 source 注明官方稿
+- `europarl.europa.eu/news/en/press-room/...` 与 `thestar.com.my`（路透转载）、`huanqiu.com` 对 curl 均 200；巴西参院法案用 techpolicylaw.org 更新页（引 Agência Senado）作稳定链接
+- 开工同样先看 `git status`：本轮开始时工作区仅自动化记忆未提交，先 stash 再 pull 后 pop 可避免 rebase 失败

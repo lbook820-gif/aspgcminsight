@@ -9,6 +9,54 @@ const enforcementStats = [
 ];
 const enforcementCases: NewsItem[] = [
   {
+    id: 'e209',
+    source: '英国高等法院 2026-12-18 判决 R (Meta Platforms, Inc.) v Ofcom [2026] EWHC 3376 (Admin)；路透社 2026-12-18 报道；《2023年在线安全法》与《2025年合格全球营收条例》（SI 2025/1032）',
+    date: '2026-12-18',
+    heat: 7,
+    title: '英国高等法院驳回Meta对Ofcom的司法审查：按“合格全球营收”计费与最高10%全球营业额罚款合法，Meta两个月内第二次败诉',
+    summary:
+      '2026年12月18日，伦敦高等法院驳回 Meta 对 Ofcom 依《2023年在线安全法》制定的《2025年合格全球营收条例》的司法审查。Meta 主张 Ofcom 以全球服务营收而非英国营收界定合格全球营收（QWR）不成比例：年 QWR 超过 2.5 亿英镑的服务须缴年度监管费，违规最高可罚 QWR 的 10% 或 1,800 万英镑（取高者）。法院认定相关条款在议会授权范围内、Ofcom 的决定并非不合理，10% 只是上限而非固定罚款，具体处罚仍须符合比例原则。Ofcom 欢迎判决；Meta 表示失望。此为 Ofcom 两个月内第二次在对 Meta 的诉讼中胜诉（10 月法院驳回 Meta、TikTok、X 对信息请求权的联合挑战）；Roblox、Quora、WhatsApp 与 Instagram 对 Category 1 指定的司法审查仍在审理。',
+    overallImpact:
+      '确认英国在线安全监管的费用与罚款上限可直接挂钩全球营业额，使平台以司法审查拖延或削弱 Ofcom 执法权的空间收窄。与欧盟 DSA 6%、DMA 10%、澳大利亚 5% 相同，罚款基数与市场规模脱钩。',
+    industryImpact:
+      '对在英国运营且合格全球营收超 2.5 亿英镑的出海平台：按全球营收测算 OSA 年费与罚款敞口；按最短时限回应 Ofcom 信息请求与风险评估；关注 Category 1 附加义务及后续诉讼；把英国 OSA、欧盟 DSA 与各地未成年人/非法内容规则做成统一底稿与法域差异表。',
+    tags: ['Ofcom', 'Meta', '英国', '在线安全法', '高等法院', '罚款上限'],
+    link: 'https://www.thestar.com.my/tech/tech-news/2026/12/18/meta-legal-challenge-against-uk-media-regulator-fails',
+    isNew: true,
+  },
+  {
+    id: 'e208',
+    source: '波兰个人数据保护局（UODO）决定经 EDPB 2026-12-17 国家新闻摘要公布；DPD Poland Ltd.（决定日 2026-02-05，合计 €2,728,232）；Restaurant Partner Polska Ltd./Glovo（决定日 2026-02-19，€1,404,000）；GDPR 第 5、6、28、29、32 条',
+    date: '2026-12-17',
+    heat: 5,
+    title: '波兰UODO公布两笔GDPR罚单：DPD快递罚273万欧元（未与外部承运商签DPA、自动授权无效），Glovo运营商罚140万欧元（风控索取身份证件扫描件缺合法依据）',
+    summary:
+      '2026年12月17日，EDPB 国家新闻栏公布波兰 UODO 两起决定：DPD Poland Ltd. 未与外部承运商签订 GDPR 第 28 条数据处理协议（罚 €1,488,126），且仅凭知识测试后自动生成的授权允许人员处理数据、缺少内部授权政策（罚 €1,240,106），合计 €2,728,232；Glovo 运营商 Restaurant Partner Polska Ltd. 在怀疑欺诈时要求用户上传身份证件扫描件/照片，仅依第 6(1)(f) 条正当利益，UODO 认为鉴于数据范围广泛且含证件数据，正当利益不足以构成合法基础（违反第 5(1)(a)(c)、5(2)、6(1) 条），罚款 €1,404,000。',
+    overallImpact:
+      '两案直击外包链条的数据处理协议与“反欺诈＝正当利益”的误用：DPIA 不能替代合法依据，高侵入的证件收集须有更明确依据并证明必要与比例。',
+    industryImpact:
+      '对外卖配送、电商、网约车、二手交易与金融科技出海应用：与承运商/外包商签第 28 条 DPA 并管理子处理者；系统权限须正式授权与复核；证件上传前做必要性与比例性测试，优先低侵入替代方案并明确法律依据、告知、留存期限与删除。',
+    tags: ['UODO', '波兰', 'GDPR', 'Glovo', 'DPD', '身份证件', '数据处理协议'],
+    link: 'https://www.edpb.europa.eu/news/polish-dpa-fines-food-delivery-platform-glovo-eur-1-404-000_en',
+    isNew: true,
+  },
+  {
+    id: 'e207',
+    source: '美国联邦贸易委员会（FTC）2026-12-16 新闻稿与拟议合意最终命令（FTC v. Google LLC，Matter/File No. 2423011，加州北区联邦法院）；COPPA 规则与 FTC 法第 5 条；Google 同日博客；环球网 2026-12-17 报道',
+    date: '2026-12-16',
+    heat: 9,
+    title: 'FTC与Google达成10亿美元COPPA和解（史上最高）：未经家长同意默认向13岁以下儿童开启Gemini与搜索AI模式，命令须提供无AI聊天搜索版与家长/学校开关',
+    summary:
+      '2026年12月16日，FTC 宣布 Google 同意支付 10 亿美元和解违反 COPPA 与 FTC 法第 5 条的指控：2025 年 4 月的家长通知把 Gemini 与“生成式 AI”藏在折叠栏后、未明确说明默认开启，5 月把青少年版 Gemini 直接推给 13 岁以下用户且无额外保护，Gemini 驱动的搜索 AI 模式无法由家长/学校关闭。FTC 以 2-0 票授权提交起诉书与合意最终命令（须法院批准）；Google 不承认也不否认。10 亿美元为 COPPA 史上最高罚款，是 TikTok 4 亿美元纪录的 2.5 倍。命令要求提供无 AI 聊天模式的搜索版本、家长/学校可切换无 Gemini 的网页搜索且不得加价、提供开关、删除未经同意收集的儿童数据、禁止虚假陈述并建立合规计划。',
+    overallImpact:
+      '把“默认开启生成式 AI”认定为 COPPA 下的重大变更，必须重新告知并取得可验证家长同意；AI 嵌入搜索并宣称家长可控构成欺骗性行为。儿童隐私监管从数据收集延伸到 AI 功能的默认值与架构设计。',
+    industryImpact:
+      '对面向未成年人的 AI 助手、搜索/浏览器、教育科技与儿童内容出海应用：新增或默认开启生成式 AI 须单独告知并取得可验证家长同意；不得用设置页开关替代；提供无 AI 聊天的基础版且不得因关闭加价；学校/家长管理后台可集中关闭并留痕；保留适龄性内部评审与测试记录。',
+    tags: ['FTC', 'Google', 'Gemini', 'COPPA', '儿童隐私', 'AI默认开启'],
+    link: 'https://www.huanqiu.com/article/4USn79AZrPK',
+    isNew: true,
+  },
+  {
     id: 'e206',
     source: '英国竞争与市场管理局（CMA）2026-12-14 新闻稿「CMA orders Meta to allow rival AI agents access to WhatsApp」与依据《1998年竞争法》第 35 条作出的临时措施指令；CMA 2026-12-09 立案公告；Meta Muse 2026-11-23 英国上线',
     date: '2026-12-14',
