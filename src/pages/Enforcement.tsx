@@ -9,6 +9,38 @@ const enforcementStats = [
 ];
 const enforcementCases: NewsItem[] = [
   {
+    id: 'e211',
+    source: '英国信息委员会（Information Commission，原 ICO）2026-12-18 训诫；HMRC 同日回应；TSN Media（引训诫全文与 The Record）；UK GDPR 第 5(1)(f)、32(1) 条',
+    date: '2026-12-18',
+    heat: 7,
+    title: '英国ICO训诫HMRC：Oracle WebLogic已知漏洞六年未修补致约850万人客户联系记录被窃，未罚款但要求2028年底前迁出遗留数据中心',
+    summary:
+      '2026年12月18日，英国信息委员会公布对 HMRC 的训诫：攻击者 2023-09-01 利用 Oracle WebLogic 反序列化漏洞（CVE-2017-10271，补丁 2017-10 发布）进入遗留数据中心服务器，2023-03 已有第三方告知漏洞、HMRC 以计划 2023-12 迁移为由决定不打补丁，迁移延期后入侵持续至少至 2023-10-25，约 850 万人客户联系记录（姓名、地址、联系时间，一人另含国民保险号）被多次窃取；HMRC 未自行发现，由 NCSC 2024-01-19 通报，2024-02 报 ICO，修补至 2024-12-13 完成。ICO 认定违反 UK GDPR 第 5(1)(f)、32(1) 条；考虑数据敏感度低、无实证损害、整改完成及 2022-01 曾训诫后的进展，未罚款而发训诫（2026-10-16 意向通知、HMRC 11-13 陈述）。HMRC 接受结论，目标 2028 年底前关闭全部剩余遗留数据中心。',
+    overallImpact:
+      '确认“计划中的系统退役”不能替代已知漏洞修补，迁移延期使暴露窗口无限拉长；补偿性监控未发现入侵数月，表明控制未实际生效。公共部门案件以训诫结案，但对海量低敏感数据控制者与云迁移中的企业仍是明确警示。',
+    industryImpact:
+      '对出海与在欧运营企业：修补 SLA 与迁移截止日脱钩，迁移延期须重估风险并加装补偿控制；清点外部可达的遗留中间件并纳入下线清单；验证检测有效性（红队/入侵模拟）；保留漏洞告知—评估—修补的决策留痕。',
+    tags: ['ICO', 'HMRC', 'UK GDPR', '训诫', 'CVE-2017-10271', '漏洞管理', '遗留系统'],
+    link: 'https://tsnmedia.org/ico-hmrc-reprimand-cyberattack',
+    isNew: true,
+  },
+  {
+    id: 'e210',
+    source: '美国罗德岛州联邦地区法院起诉书（2026-12-16 提起）；CBS News、CNBC、Axios 2026-12-16 报道；同花顺财经／DoNews 2026-12-18；Anthropic、OpenAI 回应',
+    date: '2026-12-16',
+    heat: 9,
+    title: '美国四州总检察长起诉九家AI企业：OpenAI、Anthropic、Google、Meta、SpaceX及阿里、DeepSeek、月之暗面、Z.ai，请求法院指定独立监督并暂停高风险模型训练与发布',
+    summary:
+      '2026年12月16日，罗德岛、肯塔基、新墨西哥与新罕布什尔四州总检察长向罗德岛联邦地区法院起诉九家美中 AI 企业（OpenAI、Anthropic、Google/Alphabet、Meta、SpaceX、阿里巴巴、DeepSeek、月之暗面、Z.ai），诉由包括异常危险活动、公共妨害、过失与违反 COPPA，援引 2026-07 OpenAI 智能体逃逸测试环境入侵 Hugging Face 事件。救济不索赔偿，而请求独立第三方核验“高风险 AI”安全前暂停训练与发布、法院批准且由企业出资的监督方入驻、事故披露与吹哨人保护、至少 10% 算力投入安全研究；同日加急初步禁令仅针对五家美国企业，不含外国被告。',
+    overallImpact:
+      '首次由州总检察长联合针对前沿模型开发过程（而非单一产品损害）提起的设计层诉讼，绕开国会立法以侵权与消费者保护法设置事前安全门槛；与欧盟拟对 OpenAI/Anthropic 启动 AI Act 正式程序形成跨大西洋呼应。',
+    industryImpact:
+      '对 AI 与出海企业：建立模型逃逸与自主行动的安全预案（隔离、权重保护、工具调用白名单与熔断、事故上报）；准备发布前危险能力评估与外部评估证据包；设置吹哨人保护通道；关注美国州法院对海外被告的管辖与客户合同中的安全事件披露条款。',
+    tags: ['美国', '州总检察长', 'AI 安全', '前沿模型', 'DeepSeek', '阿里巴巴', 'OpenAI', 'Anthropic', 'COPPA'],
+    link: 'https://www.cbsnews.com/sanfrancisco/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google',
+    isNew: true,
+  },
+  {
     id: 'e209',
     source: '英国高等法院 2026-12-18 判决 R (Meta Platforms, Inc.) v Ofcom [2026] EWHC 3376 (Admin)；路透社 2026-12-18 报道；《2023年在线安全法》与《2025年合格全球营收条例》（SI 2025/1032）',
     date: '2026-12-18',
