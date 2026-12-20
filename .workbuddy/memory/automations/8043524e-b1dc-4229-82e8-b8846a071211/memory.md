@@ -103,3 +103,15 @@
 - `ftc.gov` 对 Node/curl 恒 404（Akamai 令牌拦截），WebFetch 可读全文；不能作条目链接（validate-links 判失效），改用 200 的权威转载（环球网等）并在 source 注明官方稿
 - `europarl.europa.eu/news/en/press-room/...` 与 `thestar.com.my`（路透转载）、`huanqiu.com` 对 curl 均 200；巴西参院法案用 techpolicylaw.org 更新页（引 Agência Senado）作稳定链接
 - 开工同样先看 `git status`：本轮开始时工作区仅自动化记忆未提交，先 stash 再 pull 后 pop 可避免 rebase 失败
+
+### 2026-12-20（覆盖窗口 12-18 ~ 12-20，含 12-10~12-16 补录）
+- 起点：本地与远程一致（532fcc5），幂等检查通过（无 daily update 2026-12-20）；水位 2026-463 / e209 / 法规库 19 一致
+- 新增 8 条新闻（2026-464~471：ICO 训诫 HMRC / ICO 泄露统计 / 四州总检察长诉九家 AI 企业 / 法国韧性法案 NIS2 / 爱尔兰国家网络安全法案 / noyb 诉卢森堡-奥地利 DPA / Zalando DSA 抓取诉讼 / EDPB 年终致辞）、执法 e210~e211、监管局 dpa-uk-021/dpa-eu-067/dpa-fr-010/dpa-ie-021、法规库 id2/3/4/8 摘要刷新；水位 2026-471 / e211 / dpa-eu-067 / dpa-ie-021 / dpa-fr-010 / dpa-uk-021
+- validate-links exit 0（新增 8 链接全部有效）；build 2.36s（index-zDJua4go.js）；commit bfd128e 已推送；线上新包 index-D2BS5C_O.js 字节数一致且含全部新 ID
+- 详见 HANDOVER.md 末节「2026-12-20」
+
+## 长期经验补充（2026-12-20）
+- `ico.org.uk` 对 curl 恒 403（列表页与单篇均如此），改用引用训诫全文的 TSN Media（200）并在 source 注明官方训诫
+- `gov.uk/api/search.json?filter_organisations=...&order=-public_timestamp&count=N` 可绕过 JS 列表页快速取机构最新文档与日期
+- 周末（周六/日）欧委会 RSS、digital-strategy、EDPB 国家新闻基本无数字监管更新：应回溯周五下午遗漏项，并可补录本周内遗漏的要闻（IO非当日亦可，date 用原始发布日）
+- `oireachtas.ie/en/bills/bill/2026/<N>/` 与 `brusselssignal.eu`、`cbsnews.com`、`freiheitsrechte.org`、`noyb.eu` 对 curl 均 200
