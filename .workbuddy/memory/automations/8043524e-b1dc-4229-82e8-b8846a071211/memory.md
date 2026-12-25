@@ -127,3 +127,15 @@
 - `audiovisual.ec.europa.eu/en/video/I-XXXXXX` 对 curl 200，含欧委会午间发布会逐字问答，是“软执法/未正式立案表态”的一手引用源
 - `autoriteitpersoonsgegevens.nl` 文章页 curl 首查 403、复测 200（Cloudflare 波动）；`op.europa.eu` 出版局页面常被 Azure WAF 403，官方 OJ 链接可保留为“疑似受限”并用 WebFetch/检索核验
 - 欧委会 presscorner MEX/26/NNNN 详情页 curl 200，但全文在 PDF 附件；无 pdftotext 时用检索结果＋详情页元数据交叉核验
+
+### 2026-12-25（覆盖窗口 12-22 ~ 12-25，圣诞假期）
+- 起点：本地与远程一致（666ca5c），工作区仅自动化记忆改动（stash→pull --rebase→pop）；幂等检查通过；水位 2026-476 / e213 / dpa-de-005 / 法规库 19 一致
+- 新增 4 条新闻（2026-477~480：荷兰法院禁售 Meta 智能眼镜并禁 AI 训练／德国 DSC 认定 Twitch 违反 DSA／德国部长 Weimer 要求 TikTok 欧洲 51% 欧洲持股被拒／意大利 AGCM 查 Google·Microsoft 订阅单方变更）、执法 e214~e216、监管局 dpa-de-006、法规库 id3/id4 刷新、日历 +1 节点（2027-01-18）；水位 2026-480 / e216 / dpa-de-006
+- validate-links exit 0（有效 442 / 受限 46 / 基线 4 / 新增 0）；build 2.31s（index-D22q_gMW.js）；commit f705921 已推送；线上新包 index-B0XqsU7G.js（2775043 字节，与 Content-Length 一致）含全部新 ID
+- 详见 HANDOVER.md 末节「2026-12-25」
+
+## 长期经验补充（2026-12-25）
+- 圣诞假期欧委会 RSS/digital-strategy 几乎无数字监管更新，实质新增集中在成员国法院/监管机构（AGCM、BNetzA、荷兰法院）；需以本地语言检索并回溯前一周漏项补录
+- agcm.it 新闻稿 slug 为案号式 `/media/comunicati-stampa/YYYY/MM/PS13224-PS13238`，可从首页 href 提取；Bundesnetzagentur 英文稿 `/SharedDocs/Pressemitteilungen/EN/2026/YYYYMMDD_*.html` 对 curl 200
+- 荷兰判决仅得 ECLI 号（trendandticker 等二手源），rechtspraak.nl 新 slug 未命中；改挂新华社英文版（200）
+- 部署核验：`curl -s 站点 | grep -o 'assets/index-[^"]*\.js'` 检测到 bundle 变更后，`curl -sIL` 取 content-length 与实际下载字节数比对，再 grep 新 ID 即可
