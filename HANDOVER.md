@@ -67,11 +67,11 @@ src/data/dynamicCards.ts      ← 首页入口卡片
 
 ### ID 规则（全局唯一，新增必须递增）
 
-| 数据源 | 格式 | 当前最大（2026-12-22） |
+| 数据源 | 格式 | 当前最大（2026-12-25） |
 |---|---|---|
-| 主新闻流 | `2026-NNN` | **2026-476**（12 月文件为 `2026-12.ts`，index.ts 已同步） |
-| 执法动态 | `eN` | **e213**（注：`e33`/`e44`/`e60`/`e61`/`e62` 历史缺号） |
-| 各国监管局 | `dpa-{eu\|ie\|uk\|tr\|fr\|de\|ch}-NNN` | dpa-eu-067 / dpa-ie-021 / dpa-de-005 / dpa-fr-011 / dpa-ch-004 / dpa-uk-021 / dpa-tr-005 |
+| 主新闻流 | `2026-NNN` | **2026-480**（12 月文件为 `2026-12.ts`，index.ts 已同步） |
+| 执法动态 | `eN` | **e216**（注：`e33`/`e44`/`e60`/`e61`/`e62` 历史缺号） |
+| 各国监管局 | `dpa-{eu\|ie\|uk\|tr\|fr\|de\|ch}-NNN` | dpa-eu-067 / dpa-ie-021 / dpa-de-006 / dpa-fr-011 / dpa-ch-004 / dpa-uk-021 / dpa-tr-005 |
 | 法规库 | `N` | **19** |
 | 法规库行业动态 | `iN` | **i6** |
 | 首页卡片 | `N` | 1–6 |
@@ -1342,3 +1342,25 @@ OpenClaw Cron），提交时间戳一律是北京时间 `00:36` 前后、时区 
 **待跟进**：欧委会对英伟达/Hugging Face 的正式申报与是否进入第二阶段及行为承诺；Roblox 案法院受理、COPPA 与州法赔偿/虚拟货币审计进展及 CEO 个人责任；荷兰 AI 法监督执法立法进度、AI Office 是否就 8 个模型立案；Muse 是否被指定为 DMA 核心平台服务或 AI Act 正式程序；Alphabet 两案书面答辩与听证；GDPR 处理者认证 Cofrac 首批认可机构名单与 2027-03-02 说明会。
 
 **经验**：①`autoriteitpersoonsgegevens.nl` 文章页对 curl 首查 403、复测 200（Cloudflare 波动），可用“WebFetch 核验全文＋validate 复测”组合；②`op.europa.eu` 出版局 OJ 页面尾延迟常返回 Azure WAF 403，官方公告可作链接但需接受“疑似受限”，MLex 摘要页 200 可作备选；③`audiovisual.ec.europa.eu/en/video/I-XXXXXX` 对 curl 200 且含发布会逐字问答，是欧委会“非正式表态/软执法”最直接的一手引用源；④检索“12 月 22 日意大利罚苹果”时务必核对官方落款年份——AGCM 案例编号 A561 为 2025 年旧案，日期月份相同极易误收；⑤欧委会每日新闻（MEX/26/NNNN）的详情页对 curl 200，但全文在 PDF 附件内，无 pdftotext 时可用检索摘要＋详情页元数据交叉核验。
+
+---
+
+## 2026-12-25（覆盖窗口 12-22 ~ 12-25，圣诞假期）
+
+**起点**：本地与远程一致（666ca5c），工作区仅 `.workbuddy` 自动化记忆改动（先 stash 再 pull --rebase 后 pop）；幂等检查通过（无 `daily update 2026-12-25`）；水位与 HANDOVER 一致（2026-476 / e213 / dpa-eu-067 / dpa-de-005 / 法规库 19）。
+
+**新增 4 条新闻（2026-477~480）**：
+- `2026-477`（heat 9，date 2026-12-24）：荷兰阿姆斯特丹地区法院简易程序裁定 Meta 立即停止在荷兰销售（含经第三方）带摄像头智能眼镜（Meta／Ray-Ban Meta／Oakley Meta），禁止处理可追溯至荷兰居民的眼镜录制内容（含上传社媒、AI 训练、Meta AI 助手取景）除非具备 GDPR 第 6/9 条合法基础，2027-01-17 前书面确认合规；自 2027-01-18 起每日罚 10 万欧元、每份命令上限 1000 万欧元（三份命令潜在合计 3000 万欧元），对象为 Meta 而非 Luxottica；法院驳回“责任在用户”抗辩、指“设备端去人脸”缺乏证据；Meta 将上诉。链接：新华社英文版（200）。
+- `2026-478`（heat 6，date 2026-12-22）：德国联邦网络局数字服务协调员（DSC）认定 Twitch 违反 DSA 三处义务——通知与行动机制在桌面/移动端均不够易用、删帖封号理由说明不完整、联系点与欧盟法律代表信息难找或过时；要求陈述意见并整改，未罚款、非最终决定，拒不整改可命令措施并按日罚金（上限全球日均营业额 5%）；举报处理质量仍在审查。链接：BNetzA 官方英文稿（200）。
+- `2026-479`（heat 7，date 2026-12-22）：德国文化与媒体事务国务部长 Weimer 要求 TikTok 2027 年一季度前表态是否就欧洲业务多数控制权移交欧洲投资者谈判（建议欧方持股 ≥51%，已接触金融/电信/媒体/科技投资者，警告拒绝将有政治回应）；TikTok 12-23 拒绝（称已遵守 DSA/GDPR、投入 120 亿欧元保护欧洲数据）；欧委会发言人重申只看合规不看来源地与股权。属政治倡议、无法定约束力。链接：香港01（200）。
+- `2026-480`（heat 7，date 2026-12-21，补录）：意大利 AGCM 对 Google Ireland（PS13224，Gemini 等 AI 订阅限额披露不完整不清晰、按算力计费条款单方变更未充分通知且无解约/保留原条款选项）与 Microsoft Ireland Operations（PS13238，Xbox Game Pass 为 Xbox Cloud Gaming 增设月时长上限：Ultimate 15h／Premium 10h／Essential 5h）启动调查，系首次适用意大利《消费者法典》第 135-vicies semel 条（对应 (EU) 2019/770 第 19 条）；未认定违法、未处罚。链接：AGCM 官方新闻稿（200）。
+
+**配套**：执法 e214（Meta 智能眼镜禁售令）/ e215（AGCM 查 Google·Microsoft）/ e216（DSC 认定 Twitch 违反 DSA）；监管局 dpa-de-006（德国 DSC／联邦网络局，Twitch 案）；法规库 id `3`（DSA，补 Twitch 程序性义务认定，updateTime 2026-12-22）、id `4`（GDPR，补荷兰智能眼镜禁售令与隐私设计审查，updateTime 2026-12-24）；监管日历新增 2027-01-18（Meta 眼镜罚则生效）。执法统计卡未动（本轮无新增欧盟罚款金额或立案）。
+
+**排除**：①欧委会 12-23 Daily News（MEX/26/2921）仅 NextGenerationEU 拨款、以色列访问、财政简化规则，数字政策仅一份年终 factsheet（FS/26/2916「A safe, fair and sovereign digital Europe」），非新事件；②digital-strategy 12-23 唯一数字条目为 AI Office「Frontier Robotics」专家观点文章，非执法或立法；③EDPB 最新仍为 12-18 年终致辞（2026-471 已收录），DPC 最新仍为 12-18 UN 声明（2026-457 已收录），CNIL 最新仍为 12-21 处理者认证（dpa-fr-011 已收录），ICO 12-22 仅为“冒充 ICO 诈骗邮件”提醒；④法国 12-24 内政部 Hesperis 系统遭可疑连接（ANSSI 预警、CNIL 获报）及 ANTAI 罚款支付称遭数据泄露——属公共部门网络安全事件、非企业合规执法，未单列；⑤FTC/五州诉 Rocket Money 2750 万美元（12-10 公布、12-21 法院签署命令）为既有事件程序进展；纽约州 12-23 与 Shutterstock 60 万美元和解金额小；⑥德国 12-22 对 Twitch 的认定已在新闻/执法/监管局三板块按不同视角收录（沿用仓库跨板块复述模式）。
+
+**结果**：validate-links **exit 0**（有效 442 / 疑似受限 46 / 基线内失效 4 / 新增失效 0）；build 成功（2.31s，`index-D22q_gMW.js`）；水位 **2026-480 / e216 / dpa-de-006 / 法规库 19**。
+
+**待跟进**：Meta 是否在 2027-01-17 前书面确认合规、上诉及德国 vzbv／法国刑事调查进展、欧盟是否出台智能眼镜销售指引；AGCM 两案是否认定违法或接受承诺（Google/Microsoft 答辩）；Twitch 整改结果与 DSC 是否进入命令/罚金阶段；TikTok 2027 Q1 回应与德国联合政府是否升级为正式政策；意大利是否援引同一条款调查其他 AI 订阅服务。
+
+**经验**：①圣诞假期（12-24/25）欧委会 RSS 与 digital-strategy 几乎无数字监管更新，窗口内实质新增集中在 12-21~12-24 的成员国法院/监管机构动作，须以成员国语言检索（AGCM、BNetzA、荷兰法院）并回溯前一周漏项；②`agcm.it` 新闻稿 slug 形如 `/media/comunicati-stampa/YYYY/MM/PS13224-PS13238`（案号连字符，非标题转写），可从首页 href 直接提取；③`bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2026/YYYYMMDD_*.html` 对 curl 200；④荷兰法院判决书案号可由 `trendandticker` 等二手源获取 ECLI 编号（ECLI:NL:RBAMS:2026:12601/12602），官方 rechtspraak.nl 新版 slug 未命中，改挂新华社英文版（200）；⑤`techflowpost.com`、`nrb.bg` 对 curl 403，选源时优先 200 的通讯社与大报。

@@ -115,3 +115,15 @@
 - `gov.uk/api/search.json?filter_organisations=...&order=-public_timestamp&count=N` 可绕过 JS 列表页快速取机构最新文档与日期
 - 周末（周六/日）欧委会 RSS、digital-strategy、EDPB 国家新闻基本无数字监管更新：应回溯周五下午遗漏项，并可补录本周内遗漏的要闻（IO非当日亦可，date 用原始发布日）
 - `oireachtas.ie/en/bills/bill/2026/<N>/` 与 `brusselssignal.eu`、`cbsnews.com`、`freiheitsrechte.org`、`noyb.eu` 对 curl 均 200
+
+### 2026-12-22（覆盖窗口 12-18 ~ 12-22，含 Alphabet DMA 上诉补录）
+- 起点：本地与远程一致（440c39a），工作区干净；幂等检查通过；水位与 HANDOVER 一致（2026-471 / e211 / 法规库 19）
+- 新增 5 条新闻（2026-472~476：荷兰 AP 脱衣应用首份举报 / 欧委会接手英伟达收购 Hugging Face 审查 / FTC+犹他+宾州诉 Roblox 及 CEO / 欧委会回应 Muse 智能体 / Alphabet 挑战 8.9 亿欧元 DMA 罚单补录）、执法 e212~e213、监管局 dpa-fr-011（CNIL 公布 GDPR 处理者认证标准）、法规库 id1/id2/id4 刷新；水位 2026-476 / e213 / dpa-fr-011 / 法规库 19
+- validate-links exit 0（有效 452 / 受限 32 / 基线 4 / 新增失效 0）；build 成功 2.40s（index-0OmkJkdY.js）；commit 666ca5c 已推送
+- 排除：AGCM 罚 Apple 9,863.5 万欧元系 2025-12-22 旧案（同月同日易误收）；Digital Networks Act 属电信基础设施非赛道
+
+## 长期经验补充（2026-12-22）
+- 检索时务必核对官方落款年份：AGCM 案例 A561（2025-12-22，Apple ATT 罚 9,863.5 万欧元）被搜索以“12 月 22 日”重推，与 2026 年同日混淆
+- `audiovisual.ec.europa.eu/en/video/I-XXXXXX` 对 curl 200，含欧委会午间发布会逐字问答，是“软执法/未正式立案表态”的一手引用源
+- `autoriteitpersoonsgegevens.nl` 文章页 curl 首查 403、复测 200（Cloudflare 波动）；`op.europa.eu` 出版局页面常被 Azure WAF 403，官方 OJ 链接可保留为“疑似受限”并用 WebFetch/检索核验
+- 欧委会 presscorner MEX/26/NNNN 详情页 curl 200，但全文在 PDF 附件；无 pdftotext 时用检索结果＋详情页元数据交叉核验

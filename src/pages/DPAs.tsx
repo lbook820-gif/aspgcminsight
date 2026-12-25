@@ -5,6 +5,22 @@ import type { NewsItem } from '@/types';
 
 const dpaUpdates: NewsItem[] = [
   {
+    id: 'dpa-de-006',
+    source: '德国联邦网络局（Bundesnetzagentur）数字服务协调员（DSC）2026-12-22 新闻稿「DSC at the Bundesnetzagentur calls on Twitch to uphold user rights under the Digital Services Act」；heise online、MLex 2026-12-22',
+    date: '2026-12-22',
+    heat: 6,
+    title: '德国DSC（联邦网络局）认定Twitch违反DSA：举报非法内容入口在桌面与移动端均不够易用、删帖封号理由说明不完整、联系点与欧盟法律代表信息难找或过时，要求整改',
+    summary:
+      '2026年12月22日，德国数字服务协调员（DSC，设于联邦网络局，2024-05-14 起依《数字服务法实施法》DDG 成为德国 DSA 中央协调机构）就 2024 年因德国及其他欧盟国家用户投诉立案的 Twitch 调查作出阶段性认定：Twitch 完整回应历次信息请求，但（1）通知与行动机制——举报疑似违法内容的功能在桌面与移动端均不够易获取与用户友好；（2）对删帖、封号等措施的理由说明未完全做到清晰、可理解且针对个案；（3）用户联系点与欧盟法律代表信息难找或过时。DSC 要求 Twitch 陈述意见并整改，该通知非最终决定、当前未罚款；若拒不整改可命令特定措施并处以按日罚金（德国法下上限为企业全球日均营业额 5%）。对举报与内部申诉处理质量的审查仍在继续。此前 2026 年 12 月 eBay 在近一年程序后以承诺整改结案。',
+    overallImpact:
+      '德国 DSC 的执法路径（先认定—给整改机会—再命令与罚金）正在成为 DSA 国家层执行的标准模板，审查重点由“是否删帖”转向“程序是否可被用户有效使用”：举报入口可达性、个案化理由说明与法定联系方式的准确性均可独立构成违规认定。',
+    industryImpact:
+      '对在德设有欧盟法律代表或面向德国用户的出海平台：把 DSA 第 16 条举报入口的桌面与移动端可达性、第 17 条理由说明的个案化（具体内容、条款、地域、申诉路径）、第 11／13 条联系人与法律代表信息的显著展示列为季度自查项；保留整改工单与版本记录，以便在 DSC 三阶段程序中快速应答。',
+    tags: ['德国', 'Bundesnetzagentur', 'DSC', 'DSA', 'Twitch', '平台治理', '理由说明', '举报机制'],
+    link: 'https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2026/20261222_DSC_twitch.html',
+    isNew: true,
+  },
+  {
     id: 'dpa-fr-011',
     source: '法国国家信息与自由委员会（CNIL）2026-12-21 公告「Approbation de la certification européenne Sous-traitant RGPD」；EDPB 2026-12-15 全会批准；GDPR 第 42、43 条',
     date: '2026-12-21',
